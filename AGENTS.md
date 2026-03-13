@@ -13,23 +13,13 @@ src/
 ├── components/ui/ # Componentes de UI genéricos
 ```
 
-## Componentes UI
-Componentes em `src/components/ui/` seguem o padrão de composição:
-```tsx
-<Component>
-  <Component.Sub />
-</Component>
-```
-
 ## Padrões
 - Named exports apenas
 - Props estendem elementos HTML nativos
 - Usar `forwardRef` quando necessário
 - Tailwind-variants para variantes
 - TwMerge para merging de classes
-- tw/cn helper: `twMerge(clsx(...))`
 
 ##CSS
 - Variáveis no `@theme` do Tailwind
 - Classes customizadas em `@layer components`
-- Cores: `bg-accent-green`, `text-text-primary`, etc.

@@ -1,26 +1,269 @@
 @import "tailwindcss";
+@import "@fontsource/jetbrains-mono";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* Colors - Accent */
+  --color-accent-green: #10B981;
+  --color-accent-green-hover: #059669;
+  --color-accent-green-active: #047857;
+  --color-accent-red: #EF4444;
+  --color-accent-amber: #F59E0B;
+  --color-accent-cyan: #06B6D4;
+
+  /* Colors - Background */
+  --color-bg-page: #0A0A0A;
+  --color-bg-surface: #0F0F0F;
+  --color-bg-elevated: #1A1A1A;
+  --color-bg-input: #111111;
+
+  /* Colors - Border */
+  --color-border-primary: #2A2A2A;
+  --color-border-focus: #10B981;
+
+  /* Colors - Text */
+  --color-text-primary: #E5E5E5;
+  --color-text-secondary: #A3A3A3;
+  --color-text-tertiary: #737373;
+
+  /* Colors - Utility */
+  --color-black: #000000;
+  --color-white: #FFFFFF;
+  --color-caret: #E5E5E5;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer utilities {
+  .caret-text-primary {
+    caret-color: #E5E5E5;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 rounded-none font-mono;
+  }
+
+  .btn-sm {
+    @apply px-4 py-1.5 text-xs;
+  }
+
+  .btn-md {
+    @apply px-6 py-2.5 text-[13px];
+  }
+
+  .btn-lg {
+    @apply px-8 py-3 text-base;
+  }
+
+  .btn-primary {
+    @apply bg-accent-green text-black enabled:hover:bg-accent-green-hover enabled:active:bg-accent-green-active;
+  }
+
+  .btn-secondary {
+    @apply bg-zinc-700 text-white enabled:hover:bg-zinc-600 enabled:active:bg-zinc-800;
+  }
+
+  .btn-outline {
+    @apply border-2 border-zinc-300 text-zinc-700 enabled:hover:bg-zinc-100 enabled:active:bg-zinc-200;
+  }
+
+  .btn-ghost {
+    @apply text-zinc-700 enabled:hover:bg-zinc-100 enabled:active:bg-zinc-200;
+  }
+
+  .btn-danger {
+    @apply bg-red-600 text-white enabled:hover:bg-red-700 enabled:active:bg-red-800;
+  }
+
+  .toggle-wrapper {
+    @apply inline-flex items-center gap-3 cursor-pointer;
+  }
+
+  .toggle-track {
+    @apply relative w-10 h-[22px] rounded-[11px] p-[3px] transition-colors;
+  }
+
+  .toggle-checked {
+    @apply bg-accent-green;
+  }
+
+  .toggle-unchecked {
+    @apply bg-border-primary;
+  }
+
+  .toggle-knob {
+    @apply w-4 h-4 rounded-full transition-transform block;
+  }
+
+  .toggle-knob-on {
+    @apply translate-x-[18px] bg-black;
+  }
+
+  .toggle-knob-off {
+    @apply translate-x-0 text-text-tertiary;
+  }
+
+  .toggle-label-text {
+    @apply text-xs font-mono;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-2 font-mono text-xs;
+  }
+
+  .badge-dot {
+    @apply w-2 h-2 rounded-full;
+  }
+
+  .badge-critical {
+    @apply text-accent-red;
+  }
+
+  .badge-critical .badge-dot {
+    @apply bg-accent-red;
+  }
+
+  .badge-warning {
+    @apply text-accent-amber;
+  }
+
+  .badge-warning .badge-dot {
+    @apply bg-accent-amber;
+  }
+
+  .badge-good {
+    @apply text-accent-green;
+  }
+
+  .badge-good .badge-dot {
+    @apply bg-accent-green;
+  }
+
+  .badge-verdict {
+    @apply text-accent-red;
+  }
+
+  .badge-verdict .badge-dot {
+    @apply bg-accent-red;
+  }
+
+  .card {
+    @apply rounded-none border border-border-primary p-5;
+  }
+
+  .card-header {
+    @apply flex items-center gap-2;
+  }
+
+  .card-title {
+    @apply font-mono text-[13px];
+  }
+
+  .card-description {
+    @apply font-mono text-xs leading-relaxed text-text-secondary;
+  }
+
+  .diff-line {
+    @apply flex gap-2 px-4 py-2 font-mono text-xs;
+  }
+
+  .diff-prefix {
+    @apply w-3 font-bold;
+  }
+
+  .diff-removed {
+    @apply bg-[#1A0A0A] text-text-secondary;
+  }
+
+  .diff-removed .diff-prefix {
+    @apply text-accent-red;
+  }
+
+  .diff-added {
+    @apply bg-[#0A1A0F] text-text-primary;
+  }
+
+  .diff-added .diff-prefix {
+    @apply text-accent-green;
+  }
+
+  .diff-context {
+    @apply text-text-secondary;
+  }
+
+  .diff-context .diff-prefix {
+    @apply text-text-tertiary;
+  }
+
+  .code-block {
+    @apply rounded-none border border-border-primary bg-bg-input overflow-hidden;
+  }
+
+  .code-block-header {
+    @apply flex items-center gap-3 h-10 px-4 border-b border-border-primary;
+  }
+
+  .code-block-dots {
+    @apply flex items-center gap-3;
+  }
+
+  .code-block-dot {
+    @apply w-2.5 h-2.5 rounded-full;
+  }
+
+  .code-block-dot-red {
+    @apply bg-accent-red;
+  }
+
+  .code-block-dot-amber {
+    @apply bg-accent-amber;
+  }
+
+  .code-block-dot-green {
+    @apply bg-accent-green;
+  }
+
+  .code-block-filename {
+    @apply font-mono text-xs text-text-tertiary;
+  }
+
+  .code-block-body {
+    @apply p-4 overflow-x-auto;
+  }
+
+  .code-block-body code {
+    @apply font-mono text-xs;
+  }
+
+  .score-ring {
+    @apply relative w-[180px] h-[180px];
+  }
+
+  .score-ring-svg {
+    @apply w-full h-full;
+  }
+
+  .score-ring-content {
+    @apply absolute inset-0 flex items-center justify-center;
+  }
+
+  .score-ring-number {
+    @apply text-5xl font-bold font-mono text-text-primary;
+  }
+
+  .score-ring-denominator {
+    @apply text-base font-mono text-text-tertiary;
+  }
+
+  .h-15 {
+    height: 60px;
+  }
+
+  .line-clamp-1 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+  }
 }
